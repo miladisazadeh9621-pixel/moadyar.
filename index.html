@@ -1,0 +1,2006 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موعدیار وب — دفترچه بدهی‌ها</title>
+  <meta name="description" content="دفترچه مدیریت بدهی‌ها، سهم روزانه، چک‌لیست هفتگی و سررسیدهای ماه به صورت محلی در مرورگر." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f6fa;
+      --header-bg: rgba(245, 246, 250, 0.95);
+      --card: #eff6ff;
+      --card-hover: rgba(219, 234, 254, 0.6);
+      --card-sub: rgba(219, 234, 254, 0.55);
+      --surface-input: rgba(255, 255, 255, 0.92);
+      --surface-white: #ffffff;
+      --rail: rgba(219, 234, 254, 0.85);
+      --text: #0f172a;
+      --text-soft: #475569;
+      --muted: #64748b;
+      --border: #bfdbfe;
+      --border-soft: rgba(191, 219, 254, 0.72);
+      --accent: #2563eb;
+      --accent-soft: #1d4ed8;
+      --green: #059669;
+      --green-hover: #047857;
+      --green-text: #047857;
+      --green-bg: rgba(236, 253, 245, 0.85);
+      --green-border: #6ee7b7;
+      --amber: #b45309;
+      --amber-bg: rgba(254, 243, 199, 0.6);
+      --amber-border: #fcd34d;
+      --red: #dc2626;
+      --red-text: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+      --track: #dbeafe;
+      --day-chip: rgba(219, 234, 254, 0.85);
+      --fri-bg: rgba(254, 243, 199, 0.45);
+      --fri-hover: rgba(253, 230, 138, 0.45);
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --header-bg: rgba(11, 17, 32, 0.95);
+      --card: rgba(23, 37, 84, 0.38);
+      --card-hover: rgba(30, 58, 138, 0.28);
+      --card-sub: rgba(23, 37, 84, 0.58);
+      --surface-input: rgba(15, 23, 42, 0.82);
+      --surface-white: #0f172a;
+      --rail: rgba(23, 37, 84, 0.72);
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: rgba(30, 58, 138, 0.65);
+      --border-soft: rgba(30, 58, 138, 0.52);
+      --accent: #60a5fa;
+      --accent-soft: #93c5fd;
+      --green: #059669;
+      --green-hover: #10b981;
+      --green-text: #34d399;
+      --green-bg: rgba(6, 78, 59, 0.35);
+      --green-border: #065f46;
+      --amber: #fbbf24;
+      --amber-bg: rgba(120, 53, 15, 0.32);
+      --amber-border: #92400e;
+      --red: #ef4444;
+      --red-text: #f87171;
+      --red-bg: rgba(127, 29, 29, 0.32);
+      --red-border: #991b1b;
+      --track: rgba(23, 37, 84, 0.85);
+      --day-chip: rgba(30, 58, 138, 0.48);
+      --fri-bg: rgba(120, 53, 15, 0.18);
+      --fri-hover: rgba(120, 53, 15, 0.3);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a, input, select {
+      font-family: inherit;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .topbar-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-btn {
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: 8px 2px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:focus-visible,
+    .nav-btn:focus-visible,
+    .tab-pill:focus-visible,
+    .day-cell:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .btn-green {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-green:hover {
+      background: var(--green-hover);
+      border-color: var(--green-hover);
+    }
+
+    .btn-green-outline {
+      background: var(--surface-input);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .btn-green-outline:hover {
+      background: var(--green-bg);
+    }
+
+    .btn-outline {
+      background: var(--surface-input);
+      border-color: var(--border);
+      color: var(--text-soft);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-white);
+      color: var(--text);
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--red-bg);
+    }
+
+    .btn-danger {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      opacity: 0.92;
+    }
+
+    .btn-icon {
+      padding: 7px;
+      border-radius: 8px;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-icon:hover {
+      background: var(--card-hover);
+      color: var(--text);
+    }
+
+    .btn-icon.del:hover {
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.75rem;
+    }
+
+    .btn-lg {
+      padding: 9px 16px;
+      font-size: 0.875rem;
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      padding: 24px 0 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .page-head h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .page-head p {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* Cards (Light Blue) */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-sub {
+      margin: 3px 0 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Overview Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-cell {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .stat-cell:nth-child(odd) {
+      border-left: 1px solid var(--border-soft);
+    }
+
+    @media (min-width: 768px) {
+      .stat-cell {
+        border-bottom: 0;
+        border-left: 1px solid var(--border-soft);
+      }
+      .stat-cell:last-child {
+        border-left: 0;
+      }
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .stat-value {
+      margin-top: 6px;
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-value.blue {
+      color: var(--accent-soft);
+    }
+
+    .stat-value.green {
+      color: var(--green-text);
+    }
+
+    .stat-meta {
+      margin-top: 4px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .overview-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .overview-footer {
+        border-top: 1px solid var(--border-soft);
+      }
+    }
+
+    .progress-track {
+      height: 8px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--track);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--green);
+      transform-origin: right center;
+      transition: transform 0.3s ease-out;
+    }
+
+    .overview-bar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8125rem;
+      color: var(--text-soft);
+    }
+
+    /* Mobile Tabs */
+    .mobile-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--rail);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-tabs {
+        display: none;
+      }
+    }
+
+    .mobile-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-soft);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-tab.active {
+      background: var(--surface-white);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .filter-rail {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--rail);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .tab-pill {
+      border: 0;
+      background: transparent;
+      color: var(--text-soft);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-pill.active {
+      background: var(--surface-white);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .search-sort {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input, .select {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-input);
+      color: var(--text);
+      font-size: 0.875rem;
+    }
+
+    .select {
+      width: auto;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .select-full {
+      width: 100%;
+      font-size: 0.875rem;
+    }
+
+    /* Form Panel */
+    .form-panel {
+      padding: 16px 20px;
+      background: var(--card-sub);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .form-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    .field-hint {
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .form-error {
+      margin: 10px 0 0;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--red-text);
+    }
+
+    .form-actions {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Rows */
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .list-row {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background-color 0.15s ease;
+    }
+
+    .list-row:last-child {
+      border-bottom: 0;
+    }
+
+    .list-row:hover {
+      background: var(--card-hover);
+    }
+
+    @media (min-width: 640px) {
+      .list-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .debt-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .debt-name.done {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .row-meta {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .sep {
+      opacity: 0.45;
+    }
+
+    .prio-text {
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .status-paid { color: var(--green-text); font-weight: 600; }
+    .status-today { color: var(--amber); font-weight: 600; }
+    .status-overdue { color: var(--red-text); font-weight: 600; }
+    .status-pending { color: var(--muted); font-weight: 500; }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .row-right {
+        justify-content: flex-end;
+      }
+    }
+
+    .amount-box {
+      text-align: left;
+    }
+
+    .amount-val {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .amount-val.done {
+      color: var(--muted);
+    }
+
+    .amount-unit {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .actions-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Empty State */
+    .empty {
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    .empty p {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    .empty small {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Week Checklist */
+    .week-day {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .week-day:last-child {
+      border-bottom: 0;
+    }
+
+    .week-day.friday {
+      background: var(--fri-bg);
+    }
+
+    .week-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .week-head h3 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .week-day.friday .week-head h3 {
+      color: var(--amber);
+    }
+
+    .week-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 8px;
+      margin: 0 -8px;
+      border-radius: 8px;
+      border-bottom: 1px solid rgba(191, 219, 254, 0.35);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .week-item:last-child {
+      border-bottom: 0;
+    }
+
+    .week-item:hover {
+      background: var(--card-hover);
+    }
+
+    .week-day.friday .week-item:hover {
+      background: var(--fri-hover);
+    }
+
+    .week-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .week-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .week-share {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .week-share.done {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    /* Due Calendar Strip */
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .month-grid {
+        grid-template-columns: repeat(11, 1fr);
+      }
+    }
+
+    .day-cell {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-input);
+      color: var(--text-soft);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .day-cell:hover {
+      background: var(--card-hover);
+    }
+
+    .day-cell.overdue {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: var(--red-text);
+      font-weight: 600;
+    }
+
+    .day-cell.today-due {
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .day-cell.upcoming {
+      border-color: var(--accent);
+      background: var(--rail);
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .day-cell.paid {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-weight: 600;
+    }
+
+    .day-cell.today-plain {
+      border-color: var(--text);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .day-cell.selected {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .legend {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .day-badge {
+      width: 56px;
+      padding: 6px 0;
+      border-radius: 8px;
+      background: var(--day-chip);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .day-badge small {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+
+    .day-badge b {
+      font-size: 1rem;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .due-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Data Section */
+    .data-section {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .data-section:last-child {
+      border-bottom: 0;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 540px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .settings-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .backup-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 8px 0 32px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand" id="brandLink">موعدیار وب</a>
+
+        <nav class="desktop-nav" aria-label="بخش‌های اصلی">
+          <button type="button" class="nav-btn active" data-tab="debts">بدهی‌ها</button>
+          <button type="button" class="nav-btn" data-tab="week">چک‌لیست هفته</button>
+          <button type="button" class="nav-btn" data-tab="due">سررسیدها</button>
+          <button type="button" class="nav-btn" data-tab="data">داده‌ها</button>
+        </nav>
+
+        <button type="button" class="btn btn-green" id="headerAddBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>افزودن بدهی</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <div class="page-head">
+        <h1>دفترچه بدهی‌ها</h1>
+        <p class="tabular-nums" id="pageSubtitle"></p>
+      </div>
+
+      <section class="card" aria-label="خلاصه وضعیت بدهی‌ها" id="overviewSection"></section>
+
+      <div class="mobile-tabs" role="tablist" aria-label="تب‌های برنامه">
+        <button type="button" class="mobile-tab active" data-tab="debts">بدهی‌ها</button>
+        <button type="button" class="mobile-tab" data-tab="week">چک‌لیست هفته</button>
+        <button type="button" class="mobile-tab" data-tab="due">سررسیدها</button>
+        <button type="button" class="mobile-tab" data-tab="data">داده‌ها</button>
+      </div>
+
+      <div id="tabContent"></div>
+    </main>
+
+    <footer class="container">
+      <span>موعدیار وب — ذخیره محلی در مرورگر شما</span>
+      <span>واحد مبالغ: تومان</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "moadyar_state";
+      const THEME_STORAGE_KEY = "moadyar_theme";
+      const DEFAULT_DAILY_TARGET = 2000000;
+      const DEFAULT_MONTH_LABEL = "دی";
+      const WEEK_DAYS = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
+      const DEFAULT_DEBTS = [
+        { id: 1, title: "رضا قصاب", amount: 5000000, due: 10, prio: 1 },
+        { id: 2, title: "بیمه", amount: 1368000, due: 11, prio: 1 },
+        { id: 3, title: "اجاره خانه", amount: 6500000, due: 15, prio: 1 },
+        { id: 4, title: "رسالت", amount: 2700000, due: 17, prio: 2 },
+        { id: 5, title: "بلو بانک", amount: 2648000, due: 18, prio: 2 },
+        { id: 6, title: "حمیدی", amount: 12000000, due: 20, prio: 2 },
+        { id: 7, title: "ملت", amount: 3644000, due: 25, prio: 2 },
+        { id: 8, title: "خاورمیانه", amount: 1781000, due: 26, prio: 2 }
+      ];
+
+      const ICONS = {
+        check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+        plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+        edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
+        trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+        close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+        reset: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+        download: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
+        upload: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>',
+        sun: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/></svg>',
+        moon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+      };
+
+      const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+      const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+
+      function toAsciiDigits(val) {
+        return String(val || "")
+          .replace(/[۰-۹]/g, (c) => String(PERSIAN_DIGITS.indexOf(c)))
+          .replace(/[٠-٩]/g, (c) => String(ARABIC_DIGITS.indexOf(c)));
+      }
+
+      function faNum(n) {
+        const safe = Number.isFinite(Number(n)) ? Number(n) : 0;
+        return Math.round(safe).toLocaleString("fa-IR");
+      }
+
+      function parsePosInt(raw) {
+        const clean = toAsciiDigits(raw).replace(/[^\d]/g, "");
+        const num = Number(clean);
+        return Number.isFinite(num) ? num : 0;
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function calcShare(amount, totalAll, dailyTarget) {
+        if (totalAll <= 0 || dailyTarget <= 0 || amount <= 0) return 0;
+        return Math.round((dailyTarget * amount) / totalAll);
+      }
+
+      function getTodayPersianDay() {
+        try {
+          const s = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric" }).format(new Date());
+          const d = Number(toAsciiDigits(s).replace(/[^\d]/g, ""));
+          if (d >= 1 && d <= 31) return d;
+        } catch (e) {}
+        return new Date().getDate();
+      }
+
+      function getTodayPersianLabel() {
+        try {
+          return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+            weekday: "long",
+            day: "numeric",
+            month: "long"
+          }).format(new Date());
+        } catch (e) {
+          return "روز " + faNum(new Date().getDate());
+        }
+      }
+
+      function createDefaultState() {
+        return {
+          debts: DEFAULT_DEBTS.map((d) => ({ ...d })),
+          paid: {},
+          weekPaid: {},
+          dailyTarget: DEFAULT_DAILY_TARGET,
+          monthLabel: DEFAULT_MONTH_LABEL
+        };
+      }
+
+      function sanitizeState(raw) {
+        if (!raw || typeof raw !== "object" || !Array.isArray(raw.debts)) return null;
+        const debts = raw.debts
+          .map((item) => {
+            if (!item || typeof item !== "object") return null;
+            const id = Number(item.id);
+            const title = typeof item.title === "string" ? item.title.trim() : "";
+            const amount = Number(item.amount);
+            const due = Number(item.due);
+            const prio = Number(item.prio) === 1 ? 1 : 2;
+            if (!Number.isFinite(id) || !title || !Number.isFinite(amount) || amount <= 0) return null;
+            const clampedDue = Number.isFinite(due) ? Math.min(31, Math.max(1, Math.round(due))) : 1;
+            return { id, title, amount: Math.round(amount), due: clampedDue, prio };
+          })
+          .filter(Boolean);
+
+        const paid = {};
+        if (raw.paid && typeof raw.paid === "object") {
+          Object.entries(raw.paid).forEach(([k, v]) => {
+            const num = Number(v);
+            if (Number.isFinite(num) && num > 0) paid[k] = Math.round(num);
+          });
+        }
+
+        const weekPaid = {};
+        if (raw.weekPaid && typeof raw.weekPaid === "object") {
+          Object.entries(raw.weekPaid).forEach(([k, v]) => {
+            if (v) weekPaid[k] = true;
+          });
+        }
+
+        const dt = Number(raw.dailyTarget);
+        const dailyTarget = Number.isFinite(dt) && dt > 0 ? Math.round(dt) : DEFAULT_DAILY_TARGET;
+        const monthLabel = typeof raw.monthLabel === "string" && raw.monthLabel.trim()
+          ? raw.monthLabel.trim()
+          : DEFAULT_MONTH_LABEL;
+
+        return { debts, paid, weekPaid, dailyTarget, monthLabel };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          return sanitizeState(JSON.parse(raw)) || createDefaultState();
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadTheme() {
+        try {
+          return localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+        } catch (e) {
+          return "light";
+        }
+      }
+
+      function applyTheme() {
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, theme);
+        } catch (e) {}
+      }
+
+      let state = loadState();
+      let theme = loadTheme();
+      let activeTab = "debts";
+      let filterMode = "all";
+      let sortMode = "priority";
+      let searchQuery = "";
+      let selectedDay = null;
+      let formOpen = false;
+      let editingId = null;
+      let formError = "";
+      let armedConfirmKey = null;
+      let confirmTimer = null;
+      let toastTimer = null;
+
+      const todayDay = getTodayPersianDay();
+      const todayLabel = getTodayPersianLabel();
+
+      applyTheme();
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove("show");
+        }, 2200);
+      }
+
+      function armConfirm(key) {
+        armedConfirmKey = key;
+        if (confirmTimer) clearTimeout(confirmTimer);
+        confirmTimer = setTimeout(() => {
+          armedConfirmKey = null;
+          renderTab();
+        }, 3200);
+        renderTab();
+      }
+
+      function clearConfirm() {
+        armedConfirmKey = null;
+        if (confirmTimer) clearTimeout(confirmTimer);
+        renderTab();
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        armedConfirmKey = null;
+        document.querySelectorAll("[data-tab]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tab);
+        });
+        renderTab();
+      }
+
+      function renderOverview() {
+        const subtitle = document.getElementById("pageSubtitle");
+        subtitle.textContent = `برنامه‌ریزی پرداخت روزانه و پیگیری سررسیدهای ماه ${state.monthLabel} · امروز ${todayLabel}`;
+
+        let totalDebt = 0;
+        let paidTotal = 0;
+        let paidCount = 0;
+        state.debts.forEach((d) => {
+          totalDebt += d.amount;
+          if (state.paid[String(d.id)]) {
+            paidTotal += d.amount;
+            paidCount += 1;
+          }
+        });
+        const remainTotal = Math.max(0, totalDebt - paidTotal);
+        const pct = totalDebt > 0 ? Math.min(100, Math.round((paidTotal / totalDebt) * 100)) : 0;
+        const estDays = remainTotal > 0 && state.dailyTarget > 0
+          ? Math.ceil(remainTotal / state.dailyTarget)
+          : 0;
+
+        document.getElementById("overviewSection").innerHTML = `
+          <div class="stats-grid">
+            <div class="stat-cell">
+              <div class="stat-label">جمع کل بدهی</div>
+              <div class="stat-value tabular-nums">${faNum(totalDebt)}</div>
+              <div class="stat-meta">تومان · ${faNum(state.debts.length)} مورد</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-label">هدف روزانه</div>
+              <div class="stat-value blue tabular-nums">${faNum(state.dailyTarget)}</div>
+              <div class="stat-meta">تومان · ماه ${esc(state.monthLabel)}</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-label">پرداخت‌شده این ماه</div>
+              <div class="stat-value green tabular-nums">${faNum(paidTotal)}</div>
+              <div class="stat-meta">تومان · ${faNum(paidCount)} تسویه شده</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-label">باقی‌مانده</div>
+              <div class="stat-value tabular-nums">${faNum(remainTotal)}</div>
+              <div class="stat-meta tabular-nums">${
+                remainTotal === 0
+                  ? "تمام بدهی‌ها تسویه شده"
+                  : estDays > 0
+                    ? "حدود " + faNum(estDays) + " روز تا تسویه"
+                    : "تومان"
+              }</div>
+            </div>
+          </div>
+          <div class="overview-footer">
+            <div class="progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="transform:scaleX(${Math.max(0, Math.min(1, pct / 100))})"></div>
+            </div>
+            <div class="overview-bar-meta">
+              <div class="tabular-nums"><b>${faNum(pct)}٪</b> پرداخت شده · ${faNum(paidCount)} از ${faNum(state.debts.length)} بدهی</div>
+              <button type="button" class="btn btn-outline btn-sm" id="themeToggleBtn">
+                ${theme === "dark" ? ICONS.sun + "<span>حالت روشن</span>" : ICONS.moon + "<span>حالت تاریک</span>"}
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("themeToggleBtn").addEventListener("click", () => {
+          theme = theme === "dark" ? "light" : "dark";
+          applyTheme();
+          renderOverview();
+        });
+      }
+
+      function renderDebtsTab(container) {
+        const totalAll = state.debts.reduce((s, d) => s + d.amount, 0);
+        let paidCount = 0;
+        let prio1Count = 0;
+        state.debts.forEach((d) => {
+          if (state.paid[String(d.id)]) paidCount += 1;
+          if (d.prio === 1) prio1Count += 1;
+        });
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = state.debts
+          .filter((d) => {
+            const isPaid = Boolean(state.paid[String(d.id)]);
+            if (filterMode === "pending" && isPaid) return false;
+            if (filterMode === "paid" && !isPaid) return false;
+            if (filterMode === "prio1" && d.prio !== 1) return false;
+            if (q && !d.title.toLowerCase().includes(q)) return false;
+            return true;
+          })
+          .sort((a, b) => {
+            if (sortMode === "due") return a.due - b.due || a.prio - b.prio;
+            if (sortMode === "amount") return b.amount - a.amount;
+            return a.prio - b.prio || a.due - b.due;
+          });
+
+        const editingDebt = editingId !== null ? state.debts.find((d) => d.id === editingId) || null : null;
+        const showForm = formOpen || editingDebt !== null;
+
+        const formHtml = showForm ? `
+          <form class="form-panel" id="debtForm">
+            <div class="card-header-row" style="margin-bottom:12px">
+              <strong style="font-size:0.875rem">${editingDebt ? "ویرایش «" + esc(editingDebt.title) + "»" : "ثبت بدهی جدید"}</strong>
+              <button type="button" class="btn-icon" id="closeFormBtn" aria-label="بستن فرم">${ICONS.close}</button>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fTitle">عنوان</label>
+                <input class="input" id="fTitle" type="text" placeholder="مثلاً رضا قصاب" value="${editingDebt ? esc(editingDebt.title) : ""}" />
+              </div>
+              <div class="field">
+                <label for="fAmount">مبلغ (تومان)</label>
+                <input class="input tabular-nums" dir="ltr" style="text-align:right" id="fAmount" type="text" inputmode="numeric" placeholder="5000000" value="${editingDebt ? editingDebt.amount : ""}" />
+                <div class="field-hint tabular-nums" id="fAmountPreview">${editingDebt ? faNum(editingDebt.amount) + " تومان" : ""}</div>
+              </div>
+              <div class="field">
+                <label for="fDue">روز سررسید (۱ تا ۳۱)</label>
+                <input class="input tabular-nums" dir="ltr" style="text-align:right" id="fDue" type="text" inputmode="numeric" placeholder="10" value="${editingDebt ? editingDebt.due : ""}" />
+              </div>
+              <div class="field">
+                <label for="fPrio">اولویت</label>
+                <select class="select select-full" id="fPrio">
+                  <option value="1" ${!editingDebt || editingDebt.prio === 1 ? "selected" : ""}>اولویت اول</option>
+                  <option value="2" ${editingDebt && editingDebt.prio === 2 ? "selected" : ""}>عادی</option>
+                </select>
+              </div>
+            </div>
+            ${formError ? `<p class="form-error">${esc(formError)}</p>` : ""}
+            <div class="form-actions">
+              <button type="submit" class="btn btn-green btn-lg">${ICONS.check}<span>${editingDebt ? "ذخیره تغییرات" : "ثبت بدهی"}</span></button>
+              <button type="button" class="btn btn-outline btn-lg" id="cancelFormBtn">لغو</button>
+            </div>
+          </form>
+        ` : "";
+
+        const rowsHtml = filtered.length === 0 ? `
+          <div class="empty">
+            <p>${state.debts.length === 0 ? "هنوز هیچ بدهی‌ای ثبت نشده است." : "موردی با این فیلتر یا جستجو پیدا نشد."}</p>
+            <small>${state.debts.length === 0 ? "برای شروع برنامه‌ریزی روزانه، اولین بدهی خود را اضافه کنید." : "فیلترها را تغییر دهید یا عبارت جستجو را پاک کنید."}</small>
+            ${
+              state.debts.length === 0
+                ? `<button type="button" class="btn btn-green" style="margin-top:14px" id="emptyAddBtn">${ICONS.plus}<span>افزودن اولین بدهی</span></button>`
+                : `<button type="button" class="btn btn-outline" style="margin-top:14px" id="clearFilterBtn">نمایش همه بدهی‌ها</button>`
+            }
+          </div>
+        ` : `<ul class="list">${filtered.map((d) => {
+          const isPaid = Boolean(state.paid[String(d.id)]);
+          const share = calcShare(d.amount, totalAll, state.dailyTarget);
+          const isToday = !isPaid && d.due === todayDay;
+          const isOverdue = !isPaid && d.due < todayDay;
+          const statusLabel = isPaid ? "پرداخت شد" : isToday ? "سررسید امروز" : isOverdue ? "سررسید گذشته" : "در انتظار";
+          const statusClass = isPaid ? "status-paid" : isToday ? "status-today" : isOverdue ? "status-overdue" : "status-pending";
+          const delKey = "del-" + d.id;
+
+          return `
+            <li class="list-row">
+              <div style="min-width:0">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span class="debt-name ${isPaid ? "done" : ""}">${esc(d.title)}</span>
+                  <span class="sep">·</span>
+                  <span class="${statusClass}" style="font-size:0.75rem">${statusLabel}</span>
+                </div>
+                <div class="row-meta tabular-nums">
+                  ${d.prio === 1 ? `<span class="prio-text">اولویت اول</span><span class="sep">·</span>` : ""}
+                  <span>سررسید روز ${faNum(d.due)}</span>
+                  <span class="sep">·</span>
+                  <span>سهم روزانه ≈ ${faNum(share)} تومان</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <div class="amount-box tabular-nums">
+                  <div class="amount-val ${isPaid ? "done" : ""}">${faNum(d.amount)}</div>
+                  <div class="amount-unit">تومان</div>
+                </div>
+                <div class="actions-group">
+                  <button type="button" class="btn btn-sm ${isPaid ? "btn-green-outline" : "btn-green"}" data-pay="${d.id}">
+                    ${!isPaid ? ICONS.check : ""}<span>${isPaid ? "لغو پرداخت" : "پرداخت"}</span>
+                  </button>
+                  <button type="button" class="btn-icon" aria-label="ویرایش" data-edit="${d.id}">${ICONS.edit}</button>
+                  ${
+                    armedConfirmKey === delKey
+                      ? `<button type="button" class="btn btn-danger btn-sm" data-confirm-del="${d.id}">حذف شود؟</button>
+                         <button type="button" class="btn btn-outline btn-sm" data-cancel-confirm="1">انصراف</button>`
+                      : `<button type="button" class="btn-icon del" aria-label="حذف" data-arm-del="${d.id}">${ICONS.trash}</button>`
+                  }
+                </div>
+              </div>
+            </li>
+          `;
+        }).join("")}</ul>`;
+
+        container.innerHTML = `
+          <section class="card" aria-label="لیست بدهی‌ها">
+            <div class="card-header">
+              <div class="card-header-row">
+                <div>
+                  <h2 class="card-title">لیست بدهی‌ها</h2>
+                  <p class="card-sub">سهم روزانه هر بدهی به نسبت مبلغ آن از هدف روزانه محاسبه می‌شود.</p>
+                </div>
+                <button type="button" class="btn btn-green" id="addDebtBtn">${ICONS.plus}<span>افزودن بدهی</span></button>
+              </div>
+              <div class="toolbar">
+                <div class="filter-rail" role="tablist">
+                  <button type="button" class="tab-pill ${filterMode === "all" ? "active" : ""}" data-filter="all">همه (${faNum(state.debts.length)})</button>
+                  <button type="button" class="tab-pill ${filterMode === "pending" ? "active" : ""}" data-filter="pending">در انتظار (${faNum(state.debts.length - paidCount)})</button>
+                  <button type="button" class="tab-pill ${filterMode === "paid" ? "active" : ""}" data-filter="paid">پرداخت‌شده (${faNum(paidCount)})</button>
+                  <button type="button" class="tab-pill ${filterMode === "prio1" ? "active" : ""}" data-filter="prio1">اولویت اول (${faNum(prio1Count)})</button>
+                </div>
+                <div class="search-sort">
+                  <input class="input" id="searchInput" type="search" placeholder="جستجوی عنوان..." value="${esc(searchQuery)}" style="min-width:160px" />
+                  <select class="select" id="sortSelect" aria-label="مرتب‌سازی">
+                    <option value="priority" ${sortMode === "priority" ? "selected" : ""}>مرتب‌سازی: اولویت</option>
+                    <option value="due" ${sortMode === "due" ? "selected" : ""}>مرتب‌سازی: سررسید</option>
+                    <option value="amount" ${sortMode === "amount" ? "selected" : ""}>مرتب‌سازی: مبلغ</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            ${formHtml}
+            ${rowsHtml}
+          </section>
+        `;
+
+        document.getElementById("addDebtBtn").addEventListener("click", () => {
+          editingId = null;
+          formError = "";
+          formOpen = true;
+          renderTab();
+        });
+
+        const emptyAdd = document.getElementById("emptyAddBtn");
+        if (emptyAdd) emptyAdd.addEventListener("click", () => { formOpen = true; renderTab(); });
+
+        const clearFilter = document.getElementById("clearFilterBtn");
+        if (clearFilter) clearFilter.addEventListener("click", () => { filterMode = "all"; searchQuery = ""; renderTab(); });
+
+        container.querySelectorAll("[data-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            filterMode = btn.dataset.filter;
+            renderTab();
+          });
+        });
+
+        document.getElementById("sortSelect").addEventListener("change", (e) => {
+          sortMode = e.target.value;
+          renderTab();
+        });
+
+        const searchEl = document.getElementById("searchInput");
+        searchEl.addEventListener("input", (e) => {
+          const pos = e.target.selectionStart;
+          searchQuery = e.target.value;
+          renderTab();
+          const ref = document.getElementById("searchInput");
+          if (ref) {
+            ref.focus();
+            ref.setSelectionRange(pos, pos);
+          }
+        });
+
+        const formEl = document.getElementById("debtForm");
+        if (formEl) {
+          const amountEl = document.getElementById("fAmount");
+          const previewEl = document.getElementById("fAmountPreview");
+          amountEl.addEventListener("input", () => {
+            const val = parsePosInt(amountEl.value);
+            previewEl.textContent = val > 0 ? faNum(val) + " تومان" : "";
+          });
+
+          const closeForm = () => {
+            formOpen = false;
+            editingId = null;
+            formError = "";
+            renderTab();
+          };
+          document.getElementById("closeFormBtn").addEventListener("click", closeForm);
+          document.getElementById("cancelFormBtn").addEventListener("click", closeForm);
+
+          formEl.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const title = document.getElementById("fTitle").value.trim();
+            const amount = parsePosInt(amountEl.value);
+            const due = parsePosInt(document.getElementById("fDue").value);
+            const prio = Number(document.getElementById("fPrio").value) === 1 ? 1 : 2;
+            if (!title) { formError = "لطفاً عنوان بدهی را وارد کنید."; renderTab(); return; }
+            if (amount <= 0) { formError = "مبلغ باید بیشتر از صفر باشد."; renderTab(); return; }
+            if (due < 1 || due > 31) { formError = "روز سررسید باید عددی بین ۱ تا ۳۱ باشد."; renderTab(); return; }
+
+            if (editingDebt) {
+              editingDebt.title = title;
+              editingDebt.amount = amount;
+              editingDebt.due = due;
+              editingDebt.prio = prio;
+              if (state.paid[String(editingDebt.id)]) state.paid[String(editingDebt.id)] = amount;
+              showToast("تغییرات ذخیره شد");
+            } else {
+              state.debts.push({ id: Date.now(), title, amount, due, prio });
+              showToast("بدهی جدید ثبت شد");
+            }
+            saveState();
+            formOpen = false;
+            editingId = null;
+            formError = "";
+            renderAll();
+          });
+        }
+
+        container.querySelectorAll("[data-pay]").forEach((btn) => {
+          btn.addEventListener("click", () => togglePaid(Number(btn.dataset.pay)));
+        });
+
+        container.querySelectorAll("[data-edit]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            formOpen = false;
+            formError = "";
+            editingId = Number(btn.dataset.edit);
+            renderTab();
+          });
+        });
+
+        container.querySelectorAll("[data-arm-del]").forEach((btn) => {
+          btn.addEventListener("click", () => armConfirm("del-" + btn.dataset.armDel));
+        });
+
+        container.querySelectorAll("[data-cancel-confirm]").forEach((btn) => {
+          btn.addEventListener("click", clearConfirm);
+        });
+
+        container.querySelectorAll("[data-confirm-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = Number(btn.dataset.confirmDel);
+            state.debts = state.debts.filter((d) => d.id !== id);
+            delete state.paid[String(id)];
+            Object.keys(state.weekPaid).forEach((k) => {
+              if (k.endsWith("-" + id)) delete state.weekPaid[k];
+            });
+            armedConfirmKey = null;
+            saveState();
+            showToast("بدهی حذف شد");
+            renderAll();
+          });
+        });
+      }
+
+      function renderWeekTab(container) {
+        const totalAll = state.debts.reduce((s, d) => s + d.amount, 0);
+        const top = state.debts.filter((d) => d.prio === 1).sort((a, b) => a.due - b.due);
+        const shares = top.map((d) => ({ debt: d, share: calcShare(d.amount, totalAll, state.dailyTarget) }));
+        const prioSum = shares.reduce((s, x) => s + x.share, 0);
+
+        const totalChecks = 6 * top.length + 1;
+        let doneChecks = 0;
+        WEEK_DAYS.forEach((day) => {
+          if (day === "جمعه") {
+            if (state.weekPaid[day + "-fri"]) doneChecks += 1;
+          } else {
+            top.forEach((d) => {
+              if (state.weekPaid[day + "-" + d.id]) doneChecks += 1;
+            });
+          }
+        });
+
+        const bodyHtml = top.length === 0 ? `
+          <div class="empty">
+            <p>هیچ بدهی‌ای با «اولویت اول» مشخص نشده است.</p>
+            <small>در تب بدهی‌ها، اولویت موارد مهم را روی «اولویت اول» قرار دهید تا در برنامه هفتگی نمایش داده شوند.</small>
+          </div>
+        ` : WEEK_DAYS.map((day) => {
+          if (day === "جمعه") {
+            const key = day + "-fri";
+            const checked = Boolean(state.weekPaid[key]);
+            return `
+              <div class="week-day friday">
+                <div class="week-head">
+                  <h3>${day} · تعطیل و جبران کسری</h3>
+                  <span style="font-size:0.75rem;color:var(--amber)">${checked ? "انجام شد" : "در انتظار"}</span>
+                </div>
+                <label class="week-item">
+                  <span class="week-item-left">
+                    <input type="checkbox" data-wkey="${esc(key)}" ${checked ? "checked" : ""} />
+                    <span class="${checked ? "debt-name done" : ""}" style="font-size:0.9rem;font-weight:${checked ? 500 : 600}">کنار گذاشتن سهم / جبران کسری هفته</span>
+                  </span>
+                </label>
+              </div>
+            `;
+          }
+
+          const allDone = shares.every((x) => Boolean(state.weekPaid[day + "-" + x.debt.id]));
+          return `
+            <div class="week-day">
+              <div class="week-head">
+                <h3>${day}</h3>
+                <span class="tabular-nums ${allDone ? "status-paid" : "status-pending"}" style="font-size:0.75rem">
+                  ${allDone ? "تکمیل شده" : "جمع هدف: " + faNum(state.dailyTarget) + " تومان"}
+                </span>
+              </div>
+              <div>
+                ${shares.map(({ debt, share }) => {
+                  const key = day + "-" + debt.id;
+                  const checked = Boolean(state.weekPaid[key]);
+                  return `
+                    <label class="week-item">
+                      <span class="week-item-left">
+                        <input type="checkbox" data-wkey="${esc(key)}" ${checked ? "checked" : ""} />
+                        <span class="debt-name ${checked ? "done" : ""}">${esc(debt.title)}</span>
+                      </span>
+                      <span class="week-share tabular-nums ${checked ? "done" : ""}">${faNum(share)} تومان</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        container.innerHTML = `
+          <section class="card" aria-label="چک‌لیست هفتگی">
+            <div class="card-header">
+              <div class="card-header-row">
+                <div>
+                  <h2 class="card-title">چک‌لیست هفتگی</h2>
+                  <p class="card-sub tabular-nums">${faNum(doneChecks)} از ${faNum(totalChecks)} مورد تیک خورده · سهم روزانه اولویت اول: ${faNum(prioSum)} تومان · هدف روزانه: ${faNum(state.dailyTarget)} تومان</p>
+                </div>
+                <div class="actions-group">
+                  ${
+                    armedConfirmKey === "reset-week"
+                      ? `<button type="button" class="btn btn-danger btn-sm" id="confirmResetWeek">ریست شود؟</button>
+                         <button type="button" class="btn btn-outline btn-sm" id="cancelResetWeek">انصراف</button>`
+                      : `<button type="button" class="btn btn-outline btn-sm" id="armResetWeek">${ICONS.reset}<span>ریست هفته</span></button>`
+                  }
+                </div>
+              </div>
+            </div>
+            ${bodyHtml}
+          </section>
+        `;
+
+        const armBtn = document.getElementById("armResetWeek");
+        if (armBtn) armBtn.addEventListener("click", () => armConfirm("reset-week"));
+        const cancelBtn = document.getElementById("cancelResetWeek");
+        if (cancelBtn) cancelBtn.addEventListener("click", clearConfirm);
+        const confirmBtn = document.getElementById("confirmResetWeek");
+        if (confirmBtn) confirmBtn.addEventListener("click", () => {
+          state.weekPaid = {};
+          armedConfirmKey = null;
+          saveState();
+          showToast("چک‌لیست هفته ریست شد");
+          renderTab();
+        });
+
+        container.querySelectorAll("[data-wkey]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const key = cb.dataset.wkey;
+            if (cb.checked) state.weekPaid[key] = true;
+            else delete state.weekPaid[key];
+            saveState();
+            renderWeekTab(container);
+          });
+        });
+      }
+
+      function renderDueTab(container) {
+        const dayMap = new Map();
+        state.debts.forEach((d) => {
+          const cur = dayMap.get(d.due) || { total: 0, unpaid: 0 };
+          cur.total += 1;
+          if (!state.paid[String(d.id)]) cur.unpaid += 1;
+          dayMap.set(d.due, cur);
+        });
+
+        const sorted = [...state.debts]
+          .sort((a, b) => a.due - b.due || a.prio - b.prio)
+          .filter((d) => selectedDay === null || d.due === selectedDay);
+
+        const cells = Array.from({ length: 31 }, (_, i) => i + 1).map((day) => {
+          const info = dayMap.get(day);
+          const hasUnpaid = info && info.unpaid > 0;
+          const allPaid = info && info.total > 0 && info.unpaid === 0;
+          let cls = "day-cell tabular-nums";
+          if (hasUnpaid && day < todayDay) cls += " overdue";
+          else if (hasUnpaid && day === todayDay) cls += " today-due";
+          else if (hasUnpaid) cls += " upcoming";
+          else if (allPaid) cls += " paid";
+          else if (day === todayDay) cls += " today-plain";
+          if (selectedDay === day) cls += " selected";
+          return `<button type="button" class="${cls}" data-day="${day}">${faNum(day)}</button>`;
+        }).join("");
+
+        const rows = sorted.length === 0 ? `
+          <div class="empty">
+            <p>${selectedDay !== null ? "برای روز " + faNum(selectedDay) + " سررسیدی ثبت نشده است." : "هنوز هیچ بدهی‌ای ثبت نشده است."}</p>
+          </div>
+        ` : `<ul class="list">${sorted.map((d) => {
+          const isPaid = Boolean(state.paid[String(d.id)]);
+          const diff = d.due - todayDay;
+          const label = isPaid
+            ? "پرداخت شد"
+            : diff === 0
+              ? "امروز"
+              : diff < 0
+                ? faNum(Math.abs(diff)) + " روز گذشته"
+                : diff <= 3
+                  ? faNum(diff) + " روز مانده"
+                  : "در انتظار";
+          const cls = isPaid ? "status-paid" : diff === 0 || diff <= 3 ? "status-today" : diff < 0 ? "status-overdue" : "status-pending";
+          return `
+            <li class="list-row">
+              <div class="due-left">
+                <div class="day-badge tabular-nums"><small>روز</small><b>${faNum(d.due)}</b></div>
+                <div style="min-width:0">
+                  <div class="debt-name ${isPaid ? "done" : ""}">${esc(d.title)}</div>
+                  <div class="row-meta">
+                    <span class="${cls}">${label}</span>
+                    <span class="sep">·</span>
+                    <span>${d.prio === 1 ? "اولویت اول" : "عادی"}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="amount-val tabular-nums">${faNum(d.amount)} <span class="amount-unit">تومان</span></span>
+                <button type="button" class="btn btn-sm ${isPaid ? "btn-green-outline" : "btn-green"}" data-pay="${d.id}">
+                  ${!isPaid ? ICONS.check : ""}<span>${isPaid ? "لغو" : "پرداخت"}</span>
+                </button>
+              </div>
+            </li>
+          `;
+        }).join("")}</ul>`;
+
+        container.innerHTML = `
+          <section class="card" aria-label="سررسیدهای ماه">
+            <div class="card-header">
+              <div class="card-header-row">
+                <div>
+                  <h2 class="card-title">سررسیدهای ماه ${esc(state.monthLabel)}</h2>
+                  <p class="card-sub">امروز: ${todayLabel}</p>
+                </div>
+                ${selectedDay !== null ? `<button type="button" class="btn btn-outline btn-sm" id="showAllDays">نمایش همه روزها</button>` : ""}
+              </div>
+              <div class="month-grid">${cells}</div>
+              <div class="legend">
+                <span>راهنما:</span>
+                <span class="status-overdue">سررسید گذشته</span>
+                <span class="sep">·</span>
+                <span class="status-today">امروز</span>
+                <span class="sep">·</span>
+                <span class="prio-text">پیش رو</span>
+                <span class="sep">·</span>
+                <span class="status-paid">پرداخت‌شده</span>
+              </div>
+            </div>
+            ${rows}
+          </section>
+        `;
+
+        const showAll = document.getElementById("showAllDays");
+        if (showAll) showAll.addEventListener("click", () => { selectedDay = null; renderTab(); });
+
+        container.querySelectorAll("[data-day]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const d = Number(btn.dataset.day);
+            selectedDay = selectedDay === d ? null : d;
+            renderTab();
+          });
+        });
+
+        container.querySelectorAll("[data-pay]").forEach((btn) => {
+          btn.addEventListener("click", () => togglePaid(Number(btn.dataset.pay)));
+        });
+      }
+
+      function renderDataTab(container) {
+        container.innerHTML = `
+          <section class="card" aria-label="داده‌ها و تنظیمات">
+            <form class="data-section" id="settingsForm">
+              <h2 class="card-title">تنظیمات برنامه</h2>
+              <p class="card-sub">هدف روزانه مبنای محاسبه سهم هر بدهی در لیست بدهی‌ها و چک‌لیست هفتگی است.</p>
+              <div class="settings-grid">
+                <div class="field">
+                  <label for="sTarget">هدف روزانه (تومان)</label>
+                  <input class="input tabular-nums" dir="ltr" style="text-align:right" id="sTarget" type="text" inputmode="numeric" value="${state.dailyTarget}" />
+                  <div class="field-hint tabular-nums" id="sTargetPreview">${faNum(state.dailyTarget)} تومان</div>
+                </div>
+                <div class="field">
+                  <label for="sMonth">نام ماه</label>
+                  <input class="input" id="sMonth" type="text" value="${esc(state.monthLabel)}" placeholder="دی" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-green btn-lg" style="margin-top:16px">${ICONS.check}<span>ذخیره تنظیمات</span></button>
+            </form>
+
+            <div class="data-section">
+              <h3 class="card-title" style="font-size:0.9rem">پشتیبان‌گیری و بازیابی</h3>
+              <p class="card-sub">داده‌ها به صورت کاملاً محلی در مرورگر شما ذخیره می‌شوند و به هیچ سروری ارسال نمی‌شوند.</p>
+              <div class="backup-actions">
+                <button type="button" class="btn btn-green-outline btn-lg" id="exportBtn">${ICONS.download}<span>خروجی JSON</span></button>
+                <input type="file" id="importInput" accept="application/json,.json" class="hidden" />
+                <button type="button" class="btn btn-green-outline btn-lg" id="importBtn">${ICONS.upload}<span>ورود از فایل JSON</span></button>
+                ${
+                  armedConfirmKey === "reset-all"
+                    ? `<button type="button" class="btn btn-danger btn-lg" id="confirmResetAll">مطمئن هستید؟</button>
+                       <button type="button" class="btn btn-outline btn-lg" id="cancelResetAll">انصراف</button>`
+                    : `<button type="button" class="btn btn-danger-outline btn-lg" id="armResetAll">${ICONS.reset}<span>پاک کردن و بازنشانی</span></button>`
+                }
+              </div>
+            </div>
+          </section>
+        `;
+
+        const sTarget = document.getElementById("sTarget");
+        const sPreview = document.getElementById("sTargetPreview");
+        sTarget.addEventListener("input", () => {
+          const val = parsePosInt(sTarget.value);
+          sPreview.textContent = val > 0 ? faNum(val) + " تومان" : "";
+        });
+
+        document.getElementById("settingsForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = parsePosInt(sTarget.value);
+          if (val <= 0) {
+            showToast("هدف روزانه باید عددی بزرگ‌تر از صفر باشد");
+            return;
+          }
+          state.dailyTarget = val;
+          state.monthLabel = document.getElementById("sMonth").value.trim() || DEFAULT_MONTH_LABEL;
+          saveState();
+          showToast("تنظیمات ذخیره شد");
+          renderAll();
+        });
+
+        document.getElementById("exportBtn").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "moadyar-backup.json";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 500);
+          showToast("فایل خروجی JSON دانلود شد");
+        });
+
+        const importInput = document.getElementById("importInput");
+        document.getElementById("importBtn").addEventListener("click", () => importInput.click());
+        importInput.addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          e.target.value = "";
+          if (!file) return;
+          try {
+            const parsed = JSON.parse(await file.text());
+            const clean = sanitizeState(parsed);
+            if (!clean) {
+              showToast("ساختار فایل پشتیبان معتبر نیست");
+              return;
+            }
+            state = clean;
+            saveState();
+            showToast("فایل پشتیبان با موفقیت بازیابی شد");
+            renderAll();
+          } catch (err) {
+            showToast("خواندن فایل JSON ناموفق بود");
+          }
+        });
+
+        const armAll = document.getElementById("armResetAll");
+        if (armAll) armAll.addEventListener("click", () => armConfirm("reset-all"));
+        const cancelAll = document.getElementById("cancelResetAll");
+        if (cancelAll) cancelAll.addEventListener("click", clearConfirm);
+        const confirmAll = document.getElementById("confirmResetAll");
+        if (confirmAll) confirmAll.addEventListener("click", () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          state = createDefaultState();
+          armedConfirmKey = null;
+          saveState();
+          showToast("اطلاعات به حالت پیش‌فرض بازنشانی شد");
+          renderAll();
+        });
+      }
+
+      function togglePaid(id) {
+        const debt = state.debts.find((d) => d.id === id);
+        if (!debt) return;
+        const key = String(id);
+        if (state.paid[key]) {
+          delete state.paid[key];
+          showToast("پرداخت لغو شد");
+        } else {
+          state.paid[key] = debt.amount;
+          showToast("پرداخت ثبت شد");
+        }
+        saveState();
+        renderAll();
+      }
+
+      function renderTab() {
+        const container = document.getElementById("tabContent");
+        if (activeTab === "debts") renderDebtsTab(container);
+        else if (activeTab === "week") renderWeekTab(container);
+        else if (activeTab === "due") renderDueTab(container);
+        else renderDataTab(container);
+      }
+
+      function renderAll() {
+        renderOverview();
+        renderTab();
+      }
+
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById("brandLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        switchTab("debts");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("headerAddBtn").addEventListener("click", () => {
+        switchTab("debts");
+        editingId = null;
+        formError = "";
+        formOpen = true;
+        renderTab();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
